@@ -3,10 +3,8 @@
 
 import argparse
 import csv
-import fnmatch
 import hashlib
 import json
-import os
 from pathlib import Path
 import sys
 
@@ -18,7 +16,6 @@ FIELDS = (
     "unresolved_gaps", "source_requirement", "binary_sha256",
 )
 STATUSES = {"pending", "reviewed", "verified", "blocked"}
-REQUIRED_SOURCE = {"required"}
 UNKNOWN = {"", "unknown", "pending", "none"}
 
 
