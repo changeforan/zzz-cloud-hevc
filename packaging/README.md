@@ -102,13 +102,20 @@ the GitHub workflow deliberately does not expose this option.
 - `SHA256SUMS`: checksums for the output artifacts.
 
 The archive has a distinct Steam tool identifier and version. Stock licences and
-the runtime dependency in `toolmanifest.vdf` are preserved. Generated default
-prefixes are excluded; Proton creates these on first use. SteamPipe fixup entries
-that would recreate an empty default prefix are removed, and its stale marker is
-omitted, so these cannot suppress Proton's first-run initialization. Escaping/dangling links
-and undeclared overlay files are rejected. Existing outputs are never overwritten.
-Archive ordering, ownership and timestamps are normalized for repeatability with
-identical inputs (`SOURCE_DATE_EPOCH` defaults to the pinned base timestamp).
+the runtime dependency in `toolmanifest.vdf` are preserved. The package also
+installs `packaging/THIRD-PARTY-NOTICES.md`,
+`packaging/source-delivery-manifest.json` and the notice texts in
+`packaging/third-party-notices/` under
+`hevc-metadata/release-materials/`. These supplement the original vendor
+notices; they are not a compliance certification and do not replace durable
+source delivery for components that require it. Generated default prefixes are
+excluded; Proton creates these on first use. SteamPipe fixup entries that would
+recreate an empty default prefix are removed, and its stale marker is omitted,
+so these cannot suppress Proton's first-run initialization. Escaping/dangling
+links and undeclared overlay files are rejected. Existing outputs are never
+overwritten. Archive ordering, ownership and timestamps are normalized for
+repeatability with identical inputs (`SOURCE_DATE_EPOCH` defaults to the pinned
+base timestamp).
 
 Local requirements: Linux, Python 3.12+, Bash and `objdump` (binutils) for overlay
 preparation; `curl` for downloading workflow inputs. Git is used to record the
@@ -172,8 +179,10 @@ large source bundles; do not omit required sources to fit the runner.
 3. Test fresh-prefix setup, D3D11 profile/decoder creation, NV12 views, actual
    hardware decode (no silent FFmpeg software fallback), Desktop and Gaming Mode,
    audio and controller input. Do not treat archive creation as a playback test.
-4. Review corresponding sources/licences and verify the package does not depend
-   on the builder's paths. Record the actual GPU, driver and runtime tested.
+4. Review corresponding sources/licences, including
+   `hevc-metadata/release-materials/THIRD-PARTY-NOTICES.md` and
+   `source-delivery-manifest.json`, and verify the package does not depend on
+   the builder's paths. Record the actual GPU, driver and runtime tested.
 5. Publish a GitHub Release manually with **both** binary and corresponding-source
    archives, manifest, checksums, limitations and test results. Actions artifacts
    expire and are not a substitute for durable corresponding-source availability.

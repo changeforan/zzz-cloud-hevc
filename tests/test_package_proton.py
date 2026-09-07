@@ -128,9 +128,17 @@ class PackageTests(unittest.TestCase):
             self.assertIn(b'"from_oslist" "windows"', compat)
             self.assertIn(b'"to_oslist" "linux"', compat)
             self.assertIn(b'4183110', tar.extractfile(prefix + "toolmanifest.vdf").read())
+            notices = "hevc-metadata/release-materials/THIRD-PARTY-NOTICES.md"
+            manifest_path = "hevc-metadata/release-materials/source-delivery-manifest.json"
+            self.assertIn(prefix + notices, tar.getnames())
+            self.assertIn(b"Xalia 0.4.9", tar.extractfile(prefix + notices).read())
+            self.assertIn(prefix + "hevc-metadata/release-materials/third-party-notices/xalia-LICENSE.txt", tar.getnames())
+            self.assertIn(b"wine-mono-11.2.0-src.tar.xz", tar.extractfile(prefix + manifest_path).read())
         for line in original["SHA256SUMS"].decode().splitlines():
             digest, name = line.split("  ")
             self.assertEqual(hashlib.sha256(original[name]).hexdigest(), digest)
+        self.assertIn("packaging/THIRD-PARTY-NOTICES.md", manifest["recipe"]["files"])
+        self.assertIn("packaging/third-party-notices/xalia-LICENSE.txt", manifest["recipe"]["files"])
 
     def test_missing_source(self):
         self.source.unlink()

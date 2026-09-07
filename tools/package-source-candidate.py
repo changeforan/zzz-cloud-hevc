@@ -112,6 +112,22 @@ def snapshot(trees, output, epoch):
                         tar.addfile(info)
 
 
+def piper_external_sources(build):
+    result = {}
+    for parent in sorted(build.glob("obj-piper-*/*/src")):
+        if not parent.is_dir() or parent.is_symlink():
+            continue
+        for path in sorted(parent.iterdir()):
+            if not path.is_dir() or path.is_symlink():
+                continue
+            if path.name.endswith(("-build", "-install", "-stamp", "-tmp")):
+                continue
+            name = path.relative_to(build).as_posix()
+            p.safe_name(name)
+            result["build/" + name] = path
+    return result
+
+
 def publish(work, output):
     # Linux renameat2 gives atomic directory publication WITHOUT replacing even an
     # empty directory or dangling symlink created by another process during work.
@@ -178,6 +194,7 @@ def package(args):
             p.replace_file(stage, "steampipe_fixups.json", text=json.dumps(p.clean_fixups(redist), sort_keys=True) + "\n")
         for name in ("COPYING.LIB", "LICENSE.md"):
             p.replace_file(stage, "hevc-metadata/" + name, source=REPO / name)
+        p.install_release_materials(stage)
         for root in (stage, evidence, result):
             p.replace_file(root, "LOCAL-TEST-ONLY.txt", text=NOTICE)
         p.write_json(evidence / "revisions.json", revs)
@@ -188,12 +205,13 @@ def package(args):
         recipes = [REPO / "packaging/source-build-pins.json", REPO / "packaging/proton-launcher.py",
                    REPO / "tools/package-proton.py", Path(__file__), REPO / "tools/build-source-candidate.sh",
                    REPO / ".github/workflows/source-candidate.yml"]
-        for path in recipes + sorted((REPO / "patches").glob("*.patch")):
+        for path in recipes + sorted((REPO / "patches").glob("*.patch")) + p.release_material_paths():
             p.replace_file(evidence, "recipe/" + path.relative_to(REPO).as_posix(), source=path)
         trees = {"proton": source, "metadata": metadata, "evidence": evidence}
         for name in ("src-wine", "contrib"):
             if os.path.lexists(build / name):
                 trees["build/" + name] = build / name
+        trees.update(piper_external_sources(build))
         snapshot(trees, result / "source-snapshot.tar.gz", epoch)
         final = p.inventory(stage, final=True)
         p.check_artifacts(stage, p.CRITICAL)

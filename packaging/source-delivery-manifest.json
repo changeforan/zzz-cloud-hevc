@@ -1,0 +1,159 @@
+{
+  "materials": [
+    {
+      "component": "Modified Wine",
+      "license_notice_files": [
+        "hevc-metadata/COPYING.LIB",
+        "hevc-metadata/LICENSE.md",
+        "hevc-metadata/release-materials/THIRD-PARTY-NOTICES.md"
+      ],
+      "shipped_paths": [
+        "files/bin/wine",
+        "files/bin/wineserver",
+        "files/lib/wine/**"
+      ],
+      "source_delivery": "Release must durably provide the exact patched Wine/source snapshot and packaging recipe matching the binary candidate; current local candidate archives are not accessible to this task.",
+      "status": "blocked-on-candidate-input",
+      "version_or_revision": "dc26e61847081a1b5cb0733dc30feba6ee575482 plus this repository's HEVC patches"
+    },
+    {
+      "component": "Wine Mono",
+      "license_notice_files": [
+        "hevc-metadata/release-materials/third-party-notices/wine-mono-COPYING.txt"
+      ],
+      "shipped_paths": [
+        "files/share/wine/mono/wine-mono-11.2.0/**"
+      ],
+      "source_delivery": "Include the upstream source asset with the release source materials because bundled GPL/LGPL pieces are not notice-only; also verify the shipped binary archive bytes match Proton's downloaded input.",
+      "status": "source-located-not-hosted-here",
+      "upstream_binary": "https://github.com/wine-mono/wine-mono/releases/download/wine-mono-11.2.0/wine-mono-11.2.0-x86.tar.xz",
+      "upstream_binary_sha256": "c9fb2e2823acf30b000b8806177db0f40751786136dd3f8fb2be7897b1643d06",
+      "upstream_source": "https://github.com/wine-mono/wine-mono/releases/download/wine-mono-11.2.0/wine-mono-11.2.0-src.tar.xz",
+      "upstream_source_sha256": "aebef9b43dca80b3ebe4a0ada0f45925d833f371ba5b42f5acf9990461568ba9",
+      "version_or_revision": "11.2.0"
+    },
+    {
+      "component": "Wine Gecko",
+      "license_notice_files": [
+        "hevc-metadata/release-materials/third-party-notices/wine-gecko-MPL-2.0.txt"
+      ],
+      "shipped_paths": [
+        "files/share/wine/gecko/wine-gecko-2.47.4-x86/**",
+        "files/share/wine/gecko/wine-gecko-2.47.4-x86_64/**"
+      ],
+      "source_delivery": "MPL-2.0 text supplied in this PR; locate and include/source-link exact Wine Gecko 2.47.4 Covered Software source by reasonable means before public release, and retain bundled notices.",
+      "status": "notice-supplied-blocked-on-exact-source-input",
+      "upstream_binaries": [
+        "https://dl.winehq.org/wine/wine-gecko/2.47.4/wine-gecko-2.47.4-x86.tar.xz",
+        "https://dl.winehq.org/wine/wine-gecko/2.47.4/wine-gecko-2.47.4-x86_64.tar.xz"
+      ],
+      "upstream_source": "https://sourceforge.net/p/wine/wine-gecko",
+      "version_or_revision": "2.47.4"
+    },
+    {
+      "component": "Xalia",
+      "license_notice_files": [
+        "hevc-metadata/release-materials/third-party-notices/xalia-LICENSE.txt"
+      ],
+      "shipped_paths": [
+        "files/share/xalia/**"
+      ],
+      "source_delivery": "MIT notice supplied in this PR; retain source URL/revision and verify shipped archive bytes against the candidate.",
+      "status": "notice-supplied-source-located",
+      "upstream_binary": "https://github.com/madewokherd/xalia/releases/download/xalia-0.4.9/xalia-0.4.9-net48-mono.zip",
+      "upstream_binary_sha256": "e2c94a40f68f63660cc06405a641bc4e5a2e9b9320b9608e01a21feb6f6709c5",
+      "upstream_source": "https://github.com/madewokherd/xalia/archive/refs/tags/xalia-0.4.9.tar.gz",
+      "version_or_revision": "0.4.9"
+    },
+    {
+      "component": "Piper",
+      "license_notice_files": [
+        "hevc-metadata/release-materials/third-party-notices/piper-LICENSE.md"
+      ],
+      "shipped_paths": [
+        "files/lib*/libpiper*",
+        "files/share/espeak-ng-data/**",
+        "files/share/libtashkeel_model.ort"
+      ],
+      "source_delivery": "The source-built route now retains Piper ExternalProject source directories when present under obj-piper-*; the observed current piper-phonemize pic head is 5ecbb9b59abcffe03a9775ae82491c9ac5037f4d, but original build logs/cache are still needed to prove the historical build used that commit.",
+      "status": "partial-source-retention-added",
+      "upstream_source": "https://github.com/shaunren/piper/tree/9d06b74959570772e8bcbe7a3f696664d2421167",
+      "version_or_revision": "shaunren/piper commit 9d06b74959570772e8bcbe7a3f696664d2421167"
+    },
+    {
+      "component": "piper-phonemize",
+      "license_notice_files": [
+        "hevc-metadata/release-materials/third-party-notices/piper-phonemize-LICENSE.md",
+        "hevc-metadata/release-materials/third-party-notices/piper-phonemize-uni-algo-LICENSE.md"
+      ],
+      "shipped_paths": [
+        "files/lib*/libpiper_phonemize*"
+      ],
+      "source_delivery": "MIT notices supplied in this PR; because Proton/Piper fetches refs/heads/pic.zip, retain the exact archive or resolved commit from the original build before claiming matching source for the historical candidate.",
+      "status": "notice-supplied-blocked-on-historical-pic-commit-proof",
+      "upstream_source": "https://github.com/shaunren/piper-phonemize/tree/5ecbb9b59abcffe03a9775ae82491c9ac5037f4d",
+      "version_or_revision": "1.2.0; observed current shaunren/piper-phonemize pic head 5ecbb9b59abcffe03a9775ae82491c9ac5037f4d"
+    },
+    {
+      "component": "eSpeak NG",
+      "license_notice_files": [
+        "hevc-metadata/release-materials/third-party-notices/espeak-ng-COPYING.txt"
+      ],
+      "shipped_paths": [
+        "files/share/espeak-ng-data/**",
+        "files/lib*/libespeak-ng*"
+      ],
+      "source_delivery": "GPL-3.0 text supplied in this PR; exact matching source is located for the observed piper-phonemize pic head, but the original build directory/cache/logs are needed before claiming it matches the historical candidate.",
+      "status": "notice-supplied-source-located-for-observed-pic-head",
+      "upstream_source": "https://github.com/rhasspy/espeak-ng/archive/0f65aa301e0d6bae5e172cc74197d32a6182200f.zip",
+      "version_or_revision": "1.52.0.1 from rhasspy/espeak-ng commit 0f65aa301e0d6bae5e172cc74197d32a6182200f as pinned by observed piper-phonemize pic CMakeLists.txt"
+    },
+    {
+      "component": "ONNX Runtime",
+      "license_notice_files": [
+        "hevc-metadata/release-materials/third-party-notices/onnxruntime-LICENSE.txt",
+        "hevc-metadata/release-materials/third-party-notices/onnxruntime-ThirdPartyNotices.txt"
+      ],
+      "shipped_paths": [
+        "files/lib*/libonnxruntime*"
+      ],
+      "source_delivery": "MIT license and upstream ThirdPartyNotices supplied in this PR; verify exact shipped library and nested model/source inputs from the candidate/build directory.",
+      "status": "notice-supplied-source-located",
+      "upstream_source": "https://github.com/microsoft/onnxruntime/tree/v1.14.1",
+      "version_or_revision": "1.14.1"
+    },
+    {
+      "component": "ICU",
+      "license_notice_files": [
+        "hevc-metadata/release-materials/third-party-notices/icu-LICENSE.txt"
+      ],
+      "shipped_paths": [
+        "files/lib/wine/icu/**"
+      ],
+      "source_delivery": "ICU notice supplied in this PR; Proton's icu/README.md provides DLL hashes that should be checked against the candidate.",
+      "status": "notice-supplied-source-located",
+      "upstream_source": "https://github.com/unicode-org/icu/tree/release-68-2",
+      "version_or_revision": "release-68-2 / DLL package 6.8.2"
+    },
+    {
+      "component": "OpenVR",
+      "license_notice_files": [
+        "hevc-metadata/release-materials/third-party-notices/openvr-LICENSE.txt"
+      ],
+      "shipped_paths": [
+        "files/lib/wine/dxvk/*-windows/openvr_api_dxvk.dll"
+      ],
+      "source_delivery": "BSD notice supplied in this PR; source submodule already part of the Proton recursive source snapshot when preserved.",
+      "status": "notice-supplied-source-in-snapshot",
+      "upstream_source": "https://github.com/ValveSoftware/openvr/tree/91825305130f446f82054c1ec3d416321ace0072",
+      "version_or_revision": "Proton submodule 91825305130f446f82054c1ec3d416321ace0072"
+    }
+  ],
+  "pinned_proton": {
+    "commit": "db9e6ffbf24a95b104fb699dd62532c70a2f9a51",
+    "makefile_evidence": "ValveSoftware/Proton@db9e6ffbf24a95b104fb699dd62532c70a2f9a51:Makefile.in",
+    "tag": "proton-11.0-2"
+  },
+  "schema_version": 1,
+  "scope": "First public binary release material inputs for the pinned Proton 11.0-2 routes. This is not a legal certification or a complete dependency audit."
+}
