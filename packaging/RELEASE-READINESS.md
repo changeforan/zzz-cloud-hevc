@@ -1,11 +1,33 @@
 # Public release checklist
 
+## Supplement collection for the first experimental release
+
+The initial gaps below are historical findings. Preparation for
+`Proton-HEVC-11.0-2-r1` now includes official Wine Mono 11.2.0 and Gecko 2.47.4
+source releases; the exact eSpeak fork commit recorded by CI; ONNX source and
+notices matched through the official binary archive's hash and embedded commit;
+fmt/spdlog sources; selected Rust lockfile dependencies; Xalia/SDL sources and
+notices for all 12 byte-matched managed dependencies; and version-specific ICU
+notices. These supplements accompany the original recursive CI source snapshot.
+
+The phonemize build used a floating `pic.zip` URL, so its historical revision
+cannot be proven from retained logs. Best-available source and its MIT notices
+are provided with that limitation stated, not as a bit-for-bit reproducible
+source reconstruction. The shipped tashkeel model was hash-matched to its
+historical MIT-licensed source, with upstream notices.
+
+This is an engineering source/notice delivery effort, not legal certification.
+Preserve upstream licences and the detailed provenance/limitations in release
+assets. Source archives must remain available alongside binaries; a bare link
+to a moving branch is not their replacement. No game files or Steam credentials
+are distributed. Original candidate labels describe the pre-supplement snapshot.
+
 The CI source-build pipeline succeeds (run `33966305836`). Its binaries with
 the corrected Windows-to-Linux Steam registration were user-confirmed working
 with ZZZ Cloud and Genshin Cloud. The registration fix and client confirmations
 are committed at `ee93d90`. Compilation is not the outstanding release gate.
 
-## Source and notices review
+## Initial source and notices review (before supplements)
 
 A bounded inspection of the CI archives found the following. This is engineering
 release-readiness evidence, not a legal certification or a complete dependency
@@ -25,7 +47,7 @@ Keep the original LICENSE, LICENSE.OFL and other vendor notices, and supplement
 missing coverage. A draft/prerelease designation does not waive distribution
 requirements. The corrected local `11.0-2-hevc.4-r1` archive keeps the original
 compiled binaries and source snapshot, with a separate archive of the committed
-packaging recipe. It remains local pending the review above.
+packaging recipe. It was held locally pending the supplemental collection above.
 
 ## ProtonPlus inclusion
 

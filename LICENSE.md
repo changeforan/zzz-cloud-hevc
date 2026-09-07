@@ -12,17 +12,18 @@ Each patch is a `git-format-patch` file: it contains only the diff against
 Wine's own source, authored by this repository's contributors. No Wine source
 files are redistributed here in full.
 
-## 2. The scripts and test programs (`install-proton-hevc.sh`, `tools/`)
+## 2. Original scripts, packaging helpers and tests
 
-These are original, trivial works — a shell installer and two small
-standalone D3D11 test programs. They are released into the **public domain**
+The original helper scripts and tests are released into the **public domain**
 under CC0-1.0; if your jurisdiction does not recognise that, treat them as
 MIT-licensed. They contain no Wine code.
 
-## What is NOT here
+## Source repository and downloadable distributions
 
-No compiled binaries, no Wine source tree, and **no files belonging to any
-game or its publisher**. The reverse-engineering notes in the README describe
+The Git source tree contains no compiled Proton binaries or vendored Wine tree,
+and **no files belonging to any game or its publisher**. Separate release assets
+may contain compiled open-source components and their source supplements under
+their own licences. The reverse-engineering notes in the README describe
 observed behaviour of a third-party program for interoperability purposes; no
 proprietary code is reproduced.
 
@@ -36,8 +37,11 @@ bundles other projects under their own licences (DXVK, vkd3d-proton, FFmpeg,
 and others); redistributing a whole Proton tool means honouring all of those
 too, not only this one.
 
-Distributing the patches alone, as this repository does, avoids that entirely:
-each user builds locally and no binary is ever redistributed.
+For packaged releases, retain the supplied third-party notices and use the
+release's source snapshot, source supplements and SOURCE-INFO instructions.
+Those component-specific terms are not replaced by the licence of our scripts.
+Source provenance limitations are documented rather than represented as a
+bit-for-bit rebuild certification.
 
 ## Codecs
 
