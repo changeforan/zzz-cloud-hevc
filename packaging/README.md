@@ -9,6 +9,24 @@ Proton project, install anything into Steam, log in to Steam, or publish a relea
 The old `install-proton-hevc.sh` is a machine-specific local installer; do not run
 it in CI. The new tools accept explicit paths and leave their inputs untouched.
 
+The release evidence inventory is [`release-components.csv`](release-components.csv).
+It is intentionally not exhaustive until the final archive has been inspected;
+unknown and pending values are not approvals. Run the read-only checker for
+structural diagnostics:
+
+```sh
+python3 tools/check-release-materials.py --mode inventory
+python3 tools/check-release-materials.py --mode candidate \
+  --candidate-root /path/to/candidate --source-root /path/to/source \
+  --manifest /path/to/build-manifest.json
+```
+
+Use `--mode strict` with the same roots only after a maintainer has supplied
+matching source, notices, checksums, and explicit review evidence. The checker
+rejects unsafe paths, symlink escapes, local-only markers, and unreviewed
+snapshots, but it cannot establish legal compliance, source equivalence,
+inventory completeness, credential absence, or hardware results.
+
 ## Pinned base
 
 `pins.json` records the supported base:
@@ -175,8 +193,9 @@ large source bundles; do not omit required sources to fit the runner.
 4. Review corresponding sources/licences and verify the package does not depend
    on the builder's paths. Record the actual GPU, driver and runtime tested.
 5. Publish a GitHub Release manually with **both** binary and corresponding-source
-   archives, manifest, checksums, limitations and test results. Actions artifacts
-   expire and are not a substitute for durable corresponding-source availability.
+   archives, manifest, checksums, limitations and test results, only after strict
+   evidence review. Actions artifacts expire and are not a substitute for durable
+   corresponding-source availability.
 
 ProtonPlus listing is a separate maintainer-reviewed integration after releases
 exist. This workflow neither lists the tool there nor claims broad compatibility.

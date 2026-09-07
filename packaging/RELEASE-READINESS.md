@@ -7,6 +7,14 @@ are committed at `ee93d90`. Compilation is not the outstanding release gate.
 
 ## Source and notices review
 
+The machine-readable starting inventory is
+[`release-components.csv`](release-components.csv). It records observations
+and pending gaps; it is not an exhaustive artifact inventory until the exact
+candidate archive is inspected. Run `tools/check-release-materials.py` in
+candidate mode while assembling local materials and strict mode only with
+explicit human review evidence. A successful structural check is not legal
+certification or proof of source-to-binary equivalence.
+
 A bounded inspection of the CI archives found the following. This is engineering
 release-readiness evidence, not a legal certification or a complete dependency
 audit. Do not label the source snapshot complete merely because it is large.
@@ -26,6 +34,11 @@ missing coverage. A draft/prerelease designation does not waive distribution
 requirements. The corrected local `11.0-2-hevc.4-r1` archive keeps the original
 compiled binaries and source snapshot, with a separate archive of the committed
 packaging recipe. It remains local pending the review above.
+
+The exact candidate must be frozen with its hashes, source/log/SDK digest,
+manifest, recipe and final hardware/manual test record. If matching original
+sources cannot be recovered, use a newly built and retested candidate rather
+than substituting a nearby version or relabeling a snapshot.
 
 ## ProtonPlus inclusion
 

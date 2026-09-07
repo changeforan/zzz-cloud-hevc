@@ -13,7 +13,10 @@ No binaries are committed to Git, and no manual large input upload is required
 for the source route. The output archive still has to be uploaded as an artifact.
 There is no automatic public release step.
 
-## First hosted preflight results
+## Historical hosted preflight results
+
+The early failures below are historical measurements and must not be read as
+the result of the later successful source build.
 
 [Run 33946361499](https://github.com/changeforan/zzz-cloud-hevc/actions/runs/33946361499)
 on commit `0106d6a` established:
@@ -30,7 +33,10 @@ on commit `0106d6a` established:
 - The separate Packaging tests workflow also passed. Only tiny diagnostic logs
   were uploaded; no local binaries or full-build artifacts were uploaded.
 
-Thus this setup is active but is **not yet a functioning public-release build**.
+Thus this setup was active but was **not yet a functioning public-release build**
+at that point in history. The later successful source build is recorded in the
+release-readiness checklist, but it does not close source, notice, or hardware
+review gates.
 Proceeding requires a deliberate runner-capacity strategy for the source route,
 or an authorized authenticated/distribution source for the overlay base. Neither
 paid resources nor Steam credentials are configured. Source/licence review and
