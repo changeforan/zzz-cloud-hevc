@@ -41,6 +41,9 @@ class SourceCandidateTests(unittest.TestCase):
         self.put(self.source, ".cache/omit", b"cache")
         self.put(self.source, "contrib/xalia.zip", b"downloaded prebuilt")
         self.put(self.build, "src-wine/include/wine/vulkan.h", b"generated source")
+        self.put(self.build, "obj-piper-x86_64/p/src/piper_phonemize_external/CMakeLists.txt", b"exact nested source")
+        self.put(self.build, "obj-piper-x86_64/p/src/piper_phonemize_external/.git", b"gitdir: elsewhere")
+        self.put(self.build, "obj-piper-x86_64/p/src/piper_phonemize_external-build/generated.o", b"build output")
         self.put(self.build, "Makefile", b"official generated makefile")
         self.put(self.root, "metadata/wine.diff", b"patch evidence")
         for name in candidate.p.CRITICAL:
@@ -98,6 +101,9 @@ class SourceCandidateTests(unittest.TestCase):
             self.assertIn(b"LOCAL TEST ONLY", read("compatibilitytool.vdf"))
             self.assertIn(b'"from_oslist" "windows"', read("compatibilitytool.vdf"))
             self.assertIn(b'"to_oslist" "linux"', read("compatibilitytool.vdf"))
+            self.assertIn(b"Xalia 0.4.9", read("hevc-metadata/release-materials/THIRD-PARTY-NOTICES.md"))
+            self.assertIn(b"wine-mono-11.2.0-src.tar.xz",
+                          read("hevc-metadata/release-materials/source-delivery-manifest.json"))
             self.assertFalse(any("default_pfx" in name for name in tar.getnames()))
             self.assertFalse(any("steampipe_fixups" in name for name in tar.getnames()))
             for name, digest in manifest["files"].items():
@@ -107,10 +113,14 @@ class SourceCandidateTests(unittest.TestCase):
             for name in ("proton/contrib/xalia.zip", "proton/wine/dependency/build/source.c",
                          "proton/wine/dependency/test.orig", "build/src-wine/include/wine/vulkan.h",
                          "metadata/wine.diff", "evidence/revisions.json", "evidence/build/Makefile",
-                         "evidence/LOCAL-TEST-ONLY.txt"):
+                         "evidence/LOCAL-TEST-ONLY.txt",
+                         "evidence/recipe/packaging/THIRD-PARTY-NOTICES.md",
+                         "evidence/recipe/packaging/source-delivery-manifest.json",
+                         "build/obj-piper-x86_64/p/src/piper_phonemize_external/CMakeLists.txt"):
                 self.assertIn("source-snapshot/" + name, names)
             self.assertFalse(any(".git" in Path(n).parts or ".cache" in Path(n).parts
-                                 or "/proton/build/" in n for n in names))
+                                or "/proton/build/" in n
+                                or n.endswith("piper_phonemize_external-build/generated.o") for n in names))
         for line in (output / "SHA256SUMS").read_text().splitlines():
             digest, name = line.split("  ")
             self.assertEqual(candidate.p.sha256(output / name), digest)

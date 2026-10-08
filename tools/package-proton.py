@@ -25,6 +25,11 @@ ROOT_FILES = {"proton", "toolmanifest.vdf", "compatibilitytool.vdf", "version",
               "LICENSE", "LICENSE.OFL", "PATENTS.AV1", "filelock.py",
               "proton_3.7_tracked_files", "steampipe_fixups.json",
               "steampipe_fixups.py", "user_settings.sample.py"}
+RELEASE_MATERIAL_FILES = (
+    REPO / "packaging/THIRD-PARTY-NOTICES.md",
+    REPO / "packaging/source-delivery-manifest.json",
+)
+RELEASE_MATERIAL_DIR = REPO / "packaging/third-party-notices"
 WINE = "files/lib/wine/"
 ARCHES = ("x86_64-windows", "i386-windows")
 CRITICAL = {"files/bin/wine", "files/bin/wineserver"} | {
@@ -257,6 +262,20 @@ def replace_file(root, name, source=None, text=None):
         destination.chmod(0o644)
 
 
+def release_material_paths():
+    paths = list(RELEASE_MATERIAL_FILES)
+    if RELEASE_MATERIAL_DIR.exists():
+        paths.extend(sorted(p for p in RELEASE_MATERIAL_DIR.rglob("*") if p.is_file()))
+    return paths
+
+
+def install_release_materials(root):
+    for path in release_material_paths():
+        regular(path)
+        relative = path.relative_to(REPO / "packaging").as_posix()
+        replace_file(root, "hevc-metadata/release-materials/" + relative, source=path)
+
+
 def write_json(path, value):
     path.write_text(json.dumps(value, sort_keys=True, indent=2, ensure_ascii=True) + "\n", encoding="utf-8")
     path.chmod(0o644)
@@ -377,6 +396,7 @@ def package(args):
             '      "to_oslist" "linux"\n    }\n  }\n}\n'))
         for name in ("COPYING.LIB", "LICENSE.md"):
             replace_file(stage, "hevc-metadata/" + name, source=REPO / name)
+        install_release_materials(stage)
         if local_candidate:
             replace_file(stage, "hevc-metadata/LOCAL-TEST-ONLY.txt", text=(
                 "LOCAL TEST CANDIDATE - DO NOT PUBLISH\n"
@@ -390,7 +410,7 @@ def package(args):
         source_copy = work / names[1]
         shutil.copyfile(source, source_copy)
         recipe_paths = sorted(list((REPO / "patches").glob("*.patch")) + list((REPO / "tools").glob("*proton*"))
-                              + list((REPO / "packaging").glob("*.py")))
+                              + list((REPO / "packaging").glob("*.py")) + release_material_paths())
         revision = subprocess.run(["git", "-C", str(REPO), "rev-parse", "HEAD"], capture_output=True, text=True, check=False) if shutil.which("git") else None
         manifest = {"schema_version": 1, "tool_id": identifier, "version": args.version,
                     "base_version": BASE_VERSION, "source_date_epoch": epoch,

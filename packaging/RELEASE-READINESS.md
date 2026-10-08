@@ -49,6 +49,24 @@ requirements. The corrected local `11.0-2-hevc.4-r1` archive keeps the original
 compiled binaries and source snapshot, with a separate archive of the committed
 packaging recipe. It was held locally pending the supplemental collection above.
 
+This branch adds concrete supplemental materials for the accessible part of that
+review:
+
+- `packaging/THIRD-PARTY-NOTICES.md` gives a short component delivery table and
+  precise remaining inputs for the inaccessible local candidate.
+- `packaging/source-delivery-manifest.json` records exact upstream URLs/digests
+  that were available without downloading large archives.
+- `packaging/third-party-notices/` stores exact notice/license texts for Wine
+  Mono, Wine Gecko, Xalia, Piper, piper-phonemize, eSpeak NG, ONNX Runtime, ICU
+  and OpenVR, and both packagers include those files in
+  `hevc-metadata/release-materials/`.
+
+These files narrow the release-materials gap, but they do not certify complete
+corresponding source. Wine Mono source is located but still needs durable release
+delivery with the candidate; Gecko's exact 2.47.4 source delivery and Piper's
+moving `piper-phonemize` `pic` snapshot still require the original
+candidate/build inputs listed in `THIRD-PARTY-NOTICES.md`.
+
 ## ProtonPlus inclusion
 
 Assuming “Proton hub” means ProtonPlus, its current contribution guide describes
